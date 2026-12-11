@@ -2,6 +2,7 @@
 REM ============================================================
 REM  BuildHome BD - Start Server via Laragon PHP
 REM  Uses Laragon's PHP even if not in system PATH
+REM  Works in CMD, PowerShell, AND Cmder (Laragon Terminal)
 REM ============================================================
 
 title BuildHome BD - Server (Laragon)
@@ -22,10 +23,17 @@ if "!LARAGON_DIR!"=="" (
     set /p "LARAGON_DIR=Enter Laragon path (e.g. C:\laragon): "
 )
 
-REM Find PHP
+REM Find PHP using PowerShell (avoids sort /r issue in Cmder)
 set "PHP_EXE="
-for /f "tokens=*" %%v in ('dir /b /ad "!LARAGON_DIR!\bin\php" 2^>nul ^| sort /r') do (
+for /f "tokens=*" %%v in ('powershell -NoProfile -Command "Get-ChildItem -Path '!LARAGON_DIR!\bin\php' -Directory | Sort-Object Name -Descending | Select-Object -First 1 -ExpandProperty Name" 2^>nul') do (
     if "!PHP_EXE!"=="" if exist "!LARAGON_DIR!\bin\php\%%v\php.exe" set "PHP_EXE=!LARAGON_DIR!\bin\php\%%v\php.exe"
+)
+
+REM Fallback: dir /b /ad /o-n (Windows native sort, no external sort command)
+if "!PHP_EXE!"=="" (
+    for /f "tokens=*" %%v in ('dir /b /ad /o-n "!LARAGON_DIR!\bin\php" 2^>nul') do (
+        if "!PHP_EXE!"=="" if exist "!LARAGON_DIR!\bin\php\%%v\php.exe" set "PHP_EXE=!LARAGON_DIR!\bin\php\%%v\php.exe"
+    )
 )
 
 if "!PHP_EXE!"=="" (
