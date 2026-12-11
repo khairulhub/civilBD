@@ -2,7 +2,47 @@
 
 Complete Real Estate & Construction Platform built with Laravel 10, MySQL, Blade templates, and Tailwind CSS.
 
-## Quick Start
+## ONE-CLICK AUTO SETUP (NEW!)
+
+Just run ONE file and it will automatically check, download, install, and configure everything:
+
+### Windows
+```
+Double-click: setup.bat
+```
+The script will:
+1. Check if PHP 8.1+ is installed (download & install if missing)
+2. Enable all required PHP extensions (mbstring, pdo_mysql, gd, curl, zip, etc.)
+3. Install Composer (download & configure if missing)
+4. Run `composer install`
+5. Create `.env` file and generate app key
+6. Run database migrations & seeders
+7. Start the development server
+
+### Linux / macOS
+```bash
+chmod +x setup.sh
+./setup.sh
+```
+Supports Ubuntu/Debian (apt), Fedora/RHEL (dnf), macOS (brew), Arch (pacman).
+
+### Check System Requirements Only
+```bash
+php check-system.php
+```
+Checks PHP version, extensions, writable directories, and Composer — shows what needs fixing.
+
+### Start Server (after setup)
+```
+Windows:   start-server.bat
+Linux/Mac: ./start-server.sh
+```
+
+See **[INSTALL.md](INSTALL.md)** for full installation guide, troubleshooting, and cPanel deployment.
+
+---
+
+## Manual Quick Start (if auto-setup is not used)
 
 ```bash
 composer install
@@ -24,14 +64,14 @@ php artisan serve
 5. Run `php artisan migrate --seed` via SSH or import SQL via phpMyAdmin
 6. Set permissions: `chmod -R 755 storage bootstrap/cache`
 
-## Demo Logins (password: 123456)
+## Demo Logins (password: password)
 
 | Portal | URL | Email |
 |--------|-----|-------|
 | User | /login | customer@buildhome.com |
-| Admin | /admin-login | admin@buildhome.com |
-| Staff | /staff-login | engineer@buildhome.com |
-| Staff | /staff-login | dealer@buildhome.com |
+| Admin | /admin/login | admin@buildhome.com |
+| Staff | /staff/login | engineer@buildhome.com |
+| Staff | /staff/login | dealer@buildhome.com |
 
 ## Features
 
@@ -42,3 +82,14 @@ php artisan serve
 - PDF reports with company header + privacy policy + signature
 - Dealer/reseller system with commission tracking
 - 20 database tables, 20 models, 14 controllers, 54 Blade views
+
+## Setup Files
+
+| File | Purpose |
+|------|---------|
+| `setup.bat` | Windows auto-installer (PHP + Composer + extensions + migrate) |
+| `setup.sh` | Linux/macOS auto-installer (apt/dnf/brew/pacman) |
+| `check-system.php` | System requirements checker |
+| `start-server.bat` | Windows quick server starter |
+| `start-server.sh` | Linux/macOS quick server starter |
+| `INSTALL.md` | Full installation & deployment guide |
