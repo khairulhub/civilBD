@@ -13,7 +13,7 @@ return new class extends Migration {
         $table->decimal("total_cost", 12, 2);
         $table->string("type")->default("PURCHASED");
         $table->text("notes")->nullable();
-        $table->json("media")->default("[]");
+        $table->json('media')->nullable();
         $table->timestamps();
     }); }
     public function down(): void { Schema::dropIfExists('material_logs'); }

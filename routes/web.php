@@ -14,6 +14,7 @@ use App\Http\Controllers\DealerController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\UploadController;
 use App\Http\Controllers\BackupController;
+use App\Http\Controllers\ChatController;
 
 // ===== Public Pages (no auth) =====
 Route::get('/', [HomeController::class, 'home'])->name('home');
@@ -122,3 +123,11 @@ Route::post('/upload', [UploadController::class, 'upload'])->name('upload');
 Route::get('/pdf/site-visit/{id}', [SiteVisitController::class, 'pdfReport'])->name('pdf.site-visit');
 Route::get('/pdf/invoice/{id}', [OrderController::class, 'pdfInvoice'])->name('pdf.invoice');
 Route::get('/pdf/estimate/{id}', [ProjectController::class, 'pdfEstimate'])->name('pdf.estimate');
+
+// ===== Chat Routes =====
+Route::middleware(['auth'])->prefix('project')->group(function () {
+    Route::get('/{projectId}/chat', [ChatController::class, 'index'])->name('project.chat');
+    Route::post('/{projectId}/chat/send', [ChatController::class, 'send'])->name('project.chat.send');
+    Route::get('/{projectId}/chat/messages', [ChatController::class, 'getMessages'])->name('project.chat.messages');
+    Route::post('/{projectId}/chat/assign-rep', [ChatController::class, 'assignCivilRep'])->name('project.chat.assign-rep');
+});

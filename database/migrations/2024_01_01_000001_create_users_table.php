@@ -12,7 +12,8 @@ return new class extends Migration {
         $table->enum("role", ["visitor","customer","client","engineer","admin","dealer"])->default("visitor");
         $table->string("avatar")->nullable();
         $table->string("address")->nullable();
-        $table->json("permissions")->default("[]");
+        //$table->json("permissions")->default("[]");
+         $table->json('permissions')->nullable();
         $table->boolean("active")->default(true);
         $table->rememberToken();
         $table->timestamps();

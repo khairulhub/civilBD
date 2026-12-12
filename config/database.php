@@ -1,6 +1,9 @@
+
 <?php
+
 return [
     'default' => env('DB_CONNECTION', 'mysql'),
+
     'connections' => [
         'mysql' => [
             'driver' => 'mysql',
@@ -12,13 +15,17 @@ return [
             'charset' => 'utf8mb4',
             'collation' => 'utf8mb4_unicode_ci',
             'prefix' => '',
+            'prefix_indexes' => true,
             'strict' => false,
             'engine' => null,
         ],
+
         'sqlite' => [
             'driver' => 'sqlite',
             'database' => database_path('database.sqlite'),
             'prefix' => '',
         ],
     ],
+
+    'migrations' => 'migrations',
 ];

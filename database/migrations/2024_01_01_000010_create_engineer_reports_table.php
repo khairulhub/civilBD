@@ -11,7 +11,7 @@ return new class extends Migration {
         $table->string("title");
         $table->text("content");
         $table->decimal("progress", 5, 2)->default(0);
-        $table->json("media")->default("[]");
+      $table->json('media')->nullable();
         $table->timestamps();
     }); }
     public function down(): void { Schema::dropIfExists('engineer_reports'); }

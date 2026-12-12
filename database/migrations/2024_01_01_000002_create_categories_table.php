@@ -9,6 +9,7 @@ return new class extends Migration {
         $table->string("slug")->unique();
         $table->text("description")->nullable();
         $table->string("image")->nullable();
+        $table->string('icon')->nullable();
         $table->timestamps();
     }); }
     public function down(): void { Schema::dropIfExists('categories'); }

@@ -80,5 +80,12 @@ class HomeController extends Controller
         $projects = \Schema::hasTable('projects') ? DB::table('projects')->where('engineer_id', $user->id)->latest()->limit(5)->get() : collect();
         return view('dashboard.staff', compact('settings', 'tasks', 'visits', 'projects'));
     }
-    public function staffReports() { $settings = $this->settings(); return view('dashboard.staff-reports', compact('settings', 'user' => Auth::user())); }
+    public function staffReports() {
+        $settings = $this->settings();
+
+        return view('dashboard.staff-reports', [
+            'settings' => $settings,
+            'user' => Auth::user(),
+        ]);
+    }
 }

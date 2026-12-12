@@ -19,7 +19,7 @@ return new class extends Migration {
         $table->date("actual_end")->nullable();
         $table->text("notes")->nullable();
         $table->string("assigned_to")->nullable();
-        $table->json("media")->default("[]");
+        $table->json('media')->nullable();
         $table->timestamps();
     }); }
     public function down(): void { Schema::dropIfExists('project_stages'); }

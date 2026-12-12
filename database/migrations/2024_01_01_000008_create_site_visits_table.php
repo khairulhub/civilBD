@@ -19,14 +19,16 @@ return new class extends Migration {
         $table->decimal("vehicle_fare", 12, 2)->default(0);
         $table->string("fare_paid_by")->default("CLIENT");
         $table->string("status")->default("SCHEDULED");
-        $table->json("checklist")->default("{}");
+        $table->json("checklist")->nullable();
+
+
         $table->text("measurements")->nullable();
         $table->string("soil_condition")->nullable();
         $table->string("road_access")->nullable();
         $table->string("utilities")->nullable();
         $table->string("boundary_notes")->nullable();
         $table->text("report")->nullable();
-        $table->json("media")->default("[]");
+      $table->json("media")->nullable();
         $table->dateTime("completed_at")->nullable();
         $table->string("created_by")->nullable();
         $table->timestamps();
