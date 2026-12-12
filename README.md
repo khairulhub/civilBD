@@ -93,3 +93,23 @@ php artisan serve
 | `start-server.bat` | Windows quick server starter |
 | `start-server.sh` | Linux/macOS quick server starter |
 | `INSTALL.md` | Full installation & deployment guide |
+
+---
+
+## Project Gallery (Sample Projects & Demo Images)
+
+These demo images (same set used in the Next.js/MERN version of this platform) are seeded automatically by `php artisan db:seed` and shown on the public homepage, projects page, project details (with photo gallery) and shop.
+
+### Banani Duplex Villa — 3,200 sq ft, 3 floors (Premium, Completed)
+<img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800" width="400" alt="Banani Duplex Villa" />
+
+### Gulshan Commercial Tower — 12,000 sq ft, 6 floors (Premium, Ongoing)
+<img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800" width="400" alt="Gulshan Commercial Tower" />
+
+### Uttara Family Home — 2,200 sq ft, 2 floors (Standard, Completed)
+<img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800" width="400" alt="Uttara Family Home" />
+
+### Hero Image
+<img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80" width="600" alt="BuildHome BD Hero" />
+
+> Note: two of the original MERN-version demo image URLs were removed from Unsplash (404), so working same-theme replacements are used in the seeder. All other image URLs are exactly the same as the original Next.js version.
