@@ -131,3 +131,20 @@ Route::middleware(['auth'])->prefix('project')->group(function () {
     Route::get('/{projectId}/chat/messages', [ChatController::class, 'getMessages'])->name('project.chat.messages');
     Route::post('/{projectId}/chat/assign-rep', [ChatController::class, 'assignCivilRep'])->name('project.chat.assign-rep');
 });
+/*
+|--------------------------------------------------------------------------
+| Storage fallback route
+|--------------------------------------------------------------------------
+| Serves uploaded files from storage/app/public even when the public/storage
+| symlink is missing (common on Windows/Laragon where `php artisan
+| storage:link` was skipped or the symlink was created as a real folder).
+*/
+Route::get('/storage/{path}', function ($path) {
+    $absolute = storage_path('app/public/' . $path);
+    if (!file_exists($absolute)) {
+        abort(404);
+    }
+    return response()->file($absolute, [
+        'Cache-Control' => 'public, max-age=86400',
+    ]);
+})->where('path', '.*')->name('storage.fallback');

@@ -3,14 +3,14 @@
 @section('content')
 
 @php
-    $heroImage = $settings->hero_image ?? asset('hero-house.png');
+    $heroImage = img_src($settings->hero_image ?? null, asset('hero-house.svg'));
     $heroTitle = $settings->hero_title ?? 'Build Your Dream Home with BuildHome BD';
     $heroSubtitle = $settings->hero_subtitle ?? 'Premium construction materials, expert engineering, and end-to-end project management across Bangladesh.';
 @endphp
 
 <section class="relative overflow-hidden bg-slate-900 text-white">
     <div class="absolute inset-0">
-        <img src="{{ $heroImage }}" alt="Modern house" class="w-full h-full object-cover opacity-50">
+        <img src="{{ $heroImage }}" alt="Modern house" onerror="this.onerror=null;this.src='{{ asset('hero-house.svg') }}';" class="w-full h-full object-cover opacity-50">
         <div class="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/80 to-transparent"></div>
     </div>
     <div class="relative max-w-7xl mx-auto px-4 py-24 lg:py-32">

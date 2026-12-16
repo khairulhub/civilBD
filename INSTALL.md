@@ -287,3 +287,12 @@ For issues, check:
 1. Run `php check-system.php` to verify requirements
 2. Check `storage/logs/laravel.log` for errors
 3. Ensure all PHP extensions are enabled
+
+## Troubleshooting: Images not showing
+
+1. Demo images live in `public/demo/` and are served relative to your app URL — no internet needed.
+2. Uploaded images (avatars, product uploads) are served from `storage/app/public`:
+   - Run `php artisan storage:link` once (creates `public/storage` symlink), AND
+   - If you are on Windows/Laragon and the symlink fails, the app also has a built-in
+     `/storage/{path}` fallback route, so uploads still display without the symlink.
+3. Re-seed after pulling: `php artisan db:seed` (seeder is idempotent — it truncates and re-inserts).

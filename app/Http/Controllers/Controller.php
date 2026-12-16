@@ -19,9 +19,9 @@ class Controller extends BaseController
     {
         return (object) [
             'site_name' => 'BuildHome BD', 'tagline' => 'Your Trusted Construction Partner',
-            'logo' => asset('logo.svg'), 'hero_title' => 'Build Your Dream Home with BuildHome BD',
+            'logo' => 'logo.svg', 'hero_title' => 'Build Your Dream Home with BuildHome BD',
             'hero_subtitle' => 'Premium construction materials, expert engineering, and end-to-end project management across Bangladesh.',
-            'hero_image' => asset('hero-house.png'), 'phone' => '+880 1700-000000',
+            'hero_image' => 'demo/01_banani_duplex_villa_cover.jpg', 'phone' => '+880 1700-000000',
             'email' => 'info@buildhomebd.com', 'address' => 'House 12, Road 5, Dhanmondi, Dhaka 1209, Bangladesh',
             'website' => 'https://buildhomebd.com', 'facebook' => 'https://facebook.com/buildhomebd',
             'youtube' => 'https://youtube.com/@buildhomebd', 'whatsapp' => '+8801700000000',

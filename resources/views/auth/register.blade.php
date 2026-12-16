@@ -3,7 +3,7 @@
 @section('content')
 <section class="min-h-[calc(100vh-200px)] flex items-center justify-center bg-gradient-to-br from-brand-50 via-white to-amber-50 py-12">
     <div class="w-full max-w-lg px-4">
-        <div class="text-center mb-6"><a href="{{ route('home') }}" class="inline-flex items-center gap-2">@if(!empty($settings->logo))<img src="{{ $settings->logo }}" alt="logo" class="h-10 w-10 object-contain">@else<div class="h-10 w-10 rounded-lg bg-brand-500 text-white grid place-items-center font-bold text-xl">B</div>@endif<span class="text-xl font-bold text-slate-900">{{ $settings->site_name ?? 'BuildHome BD' }}</span></a></div>
+        <div class="text-center mb-6"><a href="{{ route('home') }}" class="inline-flex items-center gap-2">@if(!empty($settings->logo))<img src="{{ img_src($settings->logo) }}" alt="logo" class="h-10 w-10 object-contain">@else<div class="h-10 w-10 rounded-lg bg-brand-500 text-white grid place-items-center font-bold text-xl">B</div>@endif<span class="text-xl font-bold text-slate-900">{{ $settings->site_name ?? 'BuildHome BD' }}</span></a></div>
         <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 md:p-8">
             <h1 class="text-2xl font-bold text-slate-900 text-center">Create Your Account</h1>
             <p class="text-slate-500 text-center text-sm mt-1">Join BuildHome BD as a customer or client</p>

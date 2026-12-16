@@ -7,7 +7,7 @@
     <meta name="description" content="@yield('meta_description', $settings->tagline ?? 'Real Estate & Construction Platform')">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="icon" href="{{ $settings->logo ?? asset('logo.svg') }}">
+    <link rel="icon" href="{{ img_src($settings->logo, asset('logo.svg')) }}">
     <script>
         tailwind.config = { theme: { extend: { colors: { brand: { 50:'#fff8eb',100:'#ffedc6',200:#ffd989',300:#ffbf4a',400:#ffa91f',500:#f97e07',600:#e56102',700:#bd4305',800:#96340b',900:#7a2c0c', civil: { 50:'#eff6ff',100:#dbe8f3',200:#bfdbfe',300:#93c5fd',400:#60a5fa',500:#3b82f6',600:#2563eb',700:#1d4ed8',800:#1e40af',900:#1e3a8a' } } } } };
     </script>
@@ -44,7 +44,7 @@
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
         <nav class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
             <a href="{{ url('/') }}" class="flex items-center gap-2 shrink-0">
-                @if(!empty($settings->logo))<img src="{{ $settings->logo }}" alt="logo" class="h-9 w-9 object-contain">@else<div class="h-9 w-9 rounded-lg bg-brand-500 text-white grid place-items-center font-bold text-lg">B</div>@endif
+                @if(!empty($settings->logo))<img src="{{ img_src($settings->logo) }}" alt="logo" class="h-9 w-9 object-contain">@else<div class="h-9 w-9 rounded-lg bg-brand-500 text-white grid place-items-center font-bold text-lg">B</div>@endif
                 <span class="text-lg font-bold text-slate-900">{{ $settings->site_name ?? 'BuildHome BD' }}</span>
             </a>
             <ul class="hidden lg:flex items-center gap-1">
@@ -78,7 +78,7 @@
 
     <footer class="mt-auto bg-slate-900 text-slate-300">
         <div class="max-w-7xl mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div><div class="flex items-center gap-2 mb-4">@if(!empty($settings->logo))<img src="{{ $settings->logo }}" alt="logo" class="h-9 w-9 object-contain">@else<div class="h-9 w-9 rounded-lg bg-brand-500 text-white grid place-items-center font-bold text-lg">B</div>@endif<span class="text-lg font-bold text-white">{{ $settings->site_name ?? 'BuildHome BD' }}</span></div><p class="text-sm text-slate-400 leading-relaxed">{{ $settings->footer_text ?? '' }}</p></div>
+            <div><div class="flex items-center gap-2 mb-4">@if(!empty($settings->logo))<img src="{{ img_src($settings->logo) }}" alt="logo" class="h-9 w-9 object-contain">@else<div class="h-9 w-9 rounded-lg bg-brand-500 text-white grid place-items-center font-bold text-lg">B</div>@endif<span class="text-lg font-bold text-white">{{ $settings->site_name ?? 'BuildHome BD' }}</span></div><p class="text-sm text-slate-400 leading-relaxed">{{ $settings->footer_text ?? '' }}</p></div>
             <div><h3 class="text-white font-semibold mb-4 text-sm uppercase tracking-wide">Quick Links</h3><ul class="space-y-2 text-sm">@foreach(array_slice($navLinks, 0, 5) as $link)<li><a href="{{ route($link['route']) }}" class="hover:text-brand-400">{{ $link['label'] }}</a></li>@endforeach</ul></div>
             <div><h3 class="text-white font-semibold mb-4 text-sm uppercase tracking-wide">Contact</h3><ul class="space-y-2 text-sm">@if(!empty($settings->phone))<li class="flex gap-2"><i class="fa-solid fa-phone text-brand-400 mt-1"></i><span>{{ $settings->phone }}</span></li>@endif @if(!empty($settings->email))<li class="flex gap-2"><i class="fa-solid fa-envelope text-brand-400 mt-1"></i><span>{{ $settings->email }}</span></li>@endif @if(!empty($settings->address))<li class="flex gap-2"><i class="fa-solid fa-location-dot text-brand-400 mt-1"></i><span>{{ $settings->address }}</span></li>@endif</ul></div>
             <div><h3 class="text-white font-semibold mb-4 text-sm uppercase tracking-wide">Follow Us</h3><div class="flex flex-wrap gap-3">@if(!empty($settings->facebook))<a href="{{ $settings->facebook }}" target="_blank" class="h-9 w-9 rounded-full bg-slate-800 hover:bg-brand-500 grid place-items-center"><i class="fa-brands fa-facebook-f"></i></a>@endif @if(!empty($settings->youtube))<a href="{{ $settings->youtube }}" target="_blank" class="h-9 w-9 rounded-full bg-slate-800 hover:bg-brand-500 grid place-items-center"><i class="fa-brands fa-youtube"></i></a>@endif @if(!empty($settings->whatsapp))<a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $settings->whatsapp) }}" target="_blank" class="h-9 w-9 rounded-full bg-slate-800 hover:bg-brand-500 grid place-items-center"><i class="fa-brands fa-whatsapp"></i></a>@endif @if(!empty($settings->instagram))<a href="{{ $settings->instagram }}" target="_blank" class="h-9 w-9 rounded-full bg-slate-800 hover:bg-brand-500 grid place-items-center"><i class="fa-brands fa-instagram"></i></a>@endif @if(!empty($settings->linkedin))<a href="{{ $settings->linkedin }}" target="_blank" class="h-9 w-9 rounded-full bg-slate-800 hover:bg-brand-500 grid place-items-center"><i class="fa-brands fa-linkedin-in"></i></a>@endif</div></div>
