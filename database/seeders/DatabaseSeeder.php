@@ -110,9 +110,11 @@ class DatabaseSeeder extends Seeder
                 [['Shah Cement 50kg',600,'bags',276000],['BSRM Rebar 10mm',5,'tons',407500],['First Class Red Brick',45000,'pieces',630000],['River Sand',800,'cft',22400],['Porcelain Tiles',2000,'sq ft',640000],['Asian Paints',60,'liters',180000]],
                 [['Karim Sheikh',5,'My dream home became reality! The team was very cooperative and the quality is excellent. Thank you BuildHome BD!'],['Salma Begum',5,'Beautiful home with great attention to detail. The kitchen and bathrooms are exactly as we wanted.'],['Tariq Aziz',4,'Well-built house with good quality materials. The design is modern and practical.']]],
         ];
+        $clientId = DB::table('users')->where('role', 'client')->value('id');
+
         foreach ($projects as $data) {
             $pid = DB::table('projects')->insertGetId([
-                'title'=>$data[0],'slug'=>Str::slug($data[0]).'-'.Str::random(4),'type'=>$data[1],'client_id'=>null,'engineer_id'=>null,
+                'title'=>$data[0],'slug'=>Str::slug($data[0]).'-'.Str::random(4),'type'=>$data[1],'client_id'=>$clientId,'engineer_id'=>null,
                 'location'=>$data[3],'area_sqft'=>$data[4],'floors'=>$data[5],'bedrooms'=>$data[6],'bathrooms'=>$data[7],
                 'duration'=>$data[8],'cost'=>$data[9],'description'=>$data[10],'image'=>$data[11],
                 'gallery'=>json_encode($data[12]),'status'=>$data[2],'is_featured'=>true,
